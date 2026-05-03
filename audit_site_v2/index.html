@@ -530,6 +530,94 @@
     .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--blue); }
 
+    /* ========== ПОЧЕМУ МЫ ========== */
+    .why-section { background: var(--bg2); }
+
+    .compare-table {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .compare-header, .compare-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.1fr 1.1fr;
+      align-items: stretch;
+    }
+    .compare-header--4, .compare-row--4 {
+      grid-template-columns: 1.6fr 1fr 1.1fr 1.1fr;
+    }
+    .compare-header {
+      background: var(--bg3);
+      border-bottom: 2px solid var(--border);
+    }
+    .compare-row { border-bottom: 1px solid var(--border); }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row:nth-child(even) { background: var(--bg2); }
+    .compare-row:nth-child(odd) { background: #fff; }
+
+    .compare-col-label {
+      padding: 1rem 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--border);
+    }
+    .compare-header .compare-col-label {
+      font-size: 0.75rem;
+      color: var(--muted2);
+      font-weight: 400;
+    }
+    .compare-col {
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .compare-col:last-child { border-right: none; }
+    .compare-col--bad { background: transparent; }
+    .compare-col--good1 { background: #EFF6FF; }
+    .compare-col--good2 { background: #EEF9F4; }
+
+    .compare-header .compare-col--bad {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .compare-header .compare-col--good1 {
+      background: var(--blue);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.4;
+    }
+    .compare-header .compare-col--good1 small { opacity: 0.8; font-size: 0.72rem; }
+    .compare-header .compare-col--good2 {
+      background: var(--green);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.4;
+    }
+    .compare-header .compare-col--good2 small { opacity: 0.8; font-size: 0.72rem; }
+
+    .ci {
+      font-size: 0.82rem;
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.3;
+    }
+    .ci--no { color: var(--muted); }
+    .ci--yes { color: var(--blue); font-weight: 600; }
+    .ci--yes2 { color: var(--green); font-weight: 600; }
+
     @media (max-width: 900px) {
       .hero-stats { display: none; }
       .offers-grid { grid-template-columns: 1fr; }
@@ -636,6 +724,68 @@
       Если алгоритм найдёт ошибку — штраф придёт автоматически.
       Мы защищаем не бумажками, а <strong>технически устраняем причины штрафов</strong>.
     </p>
+  </div>
+</section>
+
+<!-- ПОЧЕМУ МЫ -->
+<section class="why-section">
+  <div class="section-tag">Почему мы</div>
+  <h2>МЫ ИЛИ ЮРИСТ?<br>СРАВНИТЕ САМИ</h2>
+  <div class="divider"></div>
+
+  <div class="compare-table">
+    <div class="compare-header compare-header--4">
+      <div class="compare-col-label"></div>
+      <div class="compare-col compare-col--bad">Юрист</div>
+      <div class="compare-col compare-col--good1">Экспресс-аудит</div>
+      <div class="compare-col compare-col--good2">Под ключ</div>
+    </div>
+
+    <div class="compare-row compare-row--4">
+      <div class="compare-col-label">Срок</div>
+      <div class="compare-col compare-col--bad"><span class="ci ci--no">3–14 дней</span></div>
+      <div class="compare-col compare-col--good1"><span class="ci ci--yes">24 часа</span></div>
+      <div class="compare-col compare-col--good2"><span class="ci ci--yes2">3–5 дней</span></div>
+    </div>
+
+    <div class="compare-row compare-row--4">
+      <div class="compare-col-label">Что получаете</div>
+      <div class="compare-col compare-col--bad"><span class="ci ci--no">Документ на бумаге</span></div>
+      <div class="compare-col compare-col--good1"><span class="ci ci--yes">PDF + план действий</span></div>
+      <div class="compare-col compare-col--good2"><span class="ci ci--yes2">Всё исправлено в коде</span></div>
+    </div>
+
+    <div class="compare-row compare-row--4">
+      <div class="compare-col-label">Код сайта исправлен</div>
+      <div class="compare-col compare-col--bad"><span class="ci ci--no">✗ Нет</span></div>
+      <div class="compare-col compare-col--good1"><span class="ci ci--no">✗ Вы сами по плану</span></div>
+      <div class="compare-col compare-col--good2"><span class="ci ci--yes2">✓ Мы делаем</span></div>
+    </div>
+
+    <div class="compare-row compare-row--4">
+      <div class="compare-col-label">Нужен доступ к сайту</div>
+      <div class="compare-col compare-col--bad"><span class="ci ci--no">✗ Нужен</span></div>
+      <div class="compare-col compare-col--good1"><span class="ci ci--yes">✓ Не нужен</span></div>
+      <div class="compare-col compare-col--good2"><span class="ci ci--yes2">✓ Не нужен</span></div>
+    </div>
+
+    <div class="compare-row compare-row--4">
+      <div class="compare-col-label">Выдержит проверку РКН</div>
+      <div class="compare-col compare-col--bad"><span class="ci ci--no">⚠ Не факт</span></div>
+      <div class="compare-col compare-col--good1"><span class="ci ci--yes">✓ Если исправите</span></div>
+      <div class="compare-col compare-col--good2"><span class="ci ci--yes2">✓ Гарантированно</span></div>
+    </div>
+
+    <div class="compare-row compare-row--4">
+      <div class="compare-col-label">Подходит кому</div>
+      <div class="compare-col compare-col--bad"><span class="ci ci--no">Крупный бизнес с юротделом</span></div>
+      <div class="compare-col compare-col--good1"><span class="ci ci--yes">ИП, есть свой разработчик</span></div>
+      <div class="compare-col compare-col--good2"><span class="ci ci--yes2">ИП, хочу чтобы всё сделали</span></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:2.5rem;">
+    <button class="btn-main" onclick="openAuditModal()">Заказать аудит за 3 000 ₽ →</button>
   </div>
 </section>
 
