@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Binary files
+*.pdf
+*.pptx
+*.db
+
+# Media
+*.png
+*.jpg
+*.jpeg
+
+# Scripts (разовые)
+convert_slides.py
+create_pdfs.py
+export_pdf.js
+make-pptx.js
+make-pptx2.js
+
+# Temp
+slides_tmp/
+
+# Obsidian
+.obsidian/
+
+# Claude / agents
+.agents/
+.claude/
+.playwright-mcp/
+
+# Content folders (не в git)
+raw/
+wiki/
+schema/
+templates/
+Rustam/
+bot_vershina/
+claude-tg-bot/
+README.md
+skills-lock.json
+package.json
+package-lock.json
+
+# Кириллические папки
+Академия Гора/
+Бишкек Бот/
