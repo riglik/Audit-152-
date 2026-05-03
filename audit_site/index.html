@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Экспресс-аудит сайта на 152-ФЗ — результат за 24 часа | Digital Service</title>
+  <meta name="description" content="Проверим ваш сайт на нарушения 152-ФЗ за 1 рабочий день. PDF-отчёт с ошибками и планом исправления. От 3 000 ₽. Без доступа к хостингу." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Fallback если Google Fonts недоступен */
+    @font-face { font-family: 'Bebas Neue'; src: local('Impact'), local('Arial Narrow'); font-display: swap; }
+  </style>
+
+  <style>
+    :root {
+      --bg: #0A0A0B;
+      --bg2: #111114;
+      --bg3: #18181C;
+      --border: #2A2A32;
+      --red: #DC2626;
+      --red2: #EF4444;
+      --amber: #D97706;
+      --amber2: #F59E0B;
+      --text: #F0EDE8;
+      --muted: #8B8894;
+      --muted2: #6B6875;
+      --card: #141418;
+      --card2: #1C1C22;
+      --green: #16A34A;
+      --green2: #22C55E;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* GRAIN OVERLAY */
+    body::before {
+      content: '';
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,11,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 6%;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-phone {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem; font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-phone:hover { color: var(--red2); }
+    .nav-cta-sm {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 1.1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .nav-cta-sm:hover { background: var(--red2); }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      padding: 100px 6% 80px;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(rgba(220,38,38,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220,38,38,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .scan-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      animation: scan 4s ease-in-out infinite;
+      box-shadow: 0 0 20px var(--red), 0 0 40px rgba(220,38,38,0.3);
+    }
+    @keyframes scan {
+      0% { top: 0; opacity: 0; }
+      5% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .hero-inner { position: relative; max-width: 900px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid rgba(220,38,38,0.3);
+      background: rgba(220,38,38,0.06);
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 2rem;
+      border-radius: 2px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse 1.5s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 .accent { color: var(--red); }
+    h1 .dim { color: var(--muted); }
+    .hero-sub {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--amber2); font-weight: 500; }
+    .hero-cta-group {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-main {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.95rem; font-weight: 600;
+      padding: 1rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
+      width: fit-content;
+      box-shadow: 0 0 0 rgba(220,38,38,0);
+    }
+    .btn-main:hover {
+      background: var(--red2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(220,38,38,0.35);
+    }
+    .hero-btns-row {
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+    }
+    .btn-secondary-outline {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem; font-weight: 500;
+      padding: 0.9rem 1.6rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .btn-secondary-outline:hover { border-color: var(--muted); color: var(--text); }
+    .hero-trust {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .trust-item::before {
+      content: '✓';
+      color: var(--green2);
+      font-weight: 700;
+    }
+    .hero-stats {
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 1.5rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+      min-width: 140px;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--red);
+    }
+    .stat-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 0.3rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag, h1, .hero-sub, .hero-cta-group, .hero-stats { opacity: 1 !important; }
+
+    /* ========== SECTION BASE ========== */
+    section { padding: 80px 6%; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+    }
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, var(--red), transparent);
+      margin-bottom: 3rem;
+    }
+
+    /* ========== BLOCK 2: PAIN ========== */
+    .pain-section { background: var(--bg2); }
+    .pain-header { max-width: 700px; margin-bottom: 3rem; }
+    .pain-header p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+    }
+    .pain-items {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .pain-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      padding: 1.5rem 1.8rem;
+      border-radius: 4px;
+      position: relative;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .pain-card:hover { background: var(--card2); border-left-color: var(--red2); }
+    .pain-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; line-height: 1;
+      color: rgba(220,38,38,0.12);
+      position: absolute; top: 0.8rem; right: 1rem;
+    }
+    .pain-fine {
+      display: inline-block;
+      background: rgba(220,38,38,0.12);
+      color: var(--red2);
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(220,38,38,0.2);
+    }
+    .pain-card h3 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem; font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .pain-card p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+    }
+    .pain-warning {
+      margin-top: 3rem;
+      background: rgba(220,38,38,0.06);
+      border: 1px solid rgba(220,38,38,0.2);
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .warn-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .pain-warning p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--muted); font-size: 0.95rem; line-height: 1.7;
+    }
+    .pain-warning strong { color: var(--text); }
+
+    /* ========== BLOCK 3: OFFERS ========== */
+    .offers-section { background: var(--bg); }
+    .offers-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; margin-top: 1rem;
+    }
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .offer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .offer-card.featured {
+      border-color: rgba(220,38,38,0.4);
+      box-shadow: 0 0 0 1px rgba(220,38,38,0.15), inset 0 0 60px rgba(220,38,38,0.03);
+    }
+    .offer-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--card2);
+    }
+    .offer-tag-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+    .offer-tag-pill {
+      font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+      padding: 0.2rem 0.7rem; border-radius: 3px;
+    }
+    .offer-tag-pill.lm { background: rgba(217,119,6,0.15); color: var(--amber2); border: 1px solid rgba(217,119,6,0.25); }
+    .offer-tag-pill.main { background: rgba(220,38,38,0.12); color: var(--red2); border: 1px solid rgba(220,38,38,0.25); }
+    .offer-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; line-height: 1;
+      color: var(--text);
+    }
+    .offer-price span { font-size: 1.5rem; color: var(--muted); }
+    .offer-body { padding: 1.8rem 2rem; }
+    .offer-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .offer-timing {
+      font-size: 0.75rem; color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .offer-timing::before { content: '⏱'; }
+    .offer-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .offer-list li {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem; color: var(--muted);
+      padding-left: 1.5rem; position: relative; line-height: 1.5;
+    }
+    .offer-list li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--red); font-weight: 700;
+    }
+    .offer-list li strong { color: var(--text); font-weight: 500; }
+    .offer-cta {
+      display: block;
+      margin-top: 2rem;
+      text-align: center;
+      padding: 0.9rem;
+      border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer; border: none;
+    }
+    .offer-cta.outlined {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .offer-cta.outlined:hover { border-color: var(--red); color: var(--red); }
+    .offer-cta.solid {
+      background: var(--red);
+      color: #fff;
+    }
+    .offer-cta.solid:hover { background: var(--red2); }
+
+    /* ========== BLOCK 4: CALCULATOR ========== */
+    .calc-section { background: var(--bg2); }
+    .calc-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .calc-top {
+      background: var(--bg3);
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .calc-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .calc-dot.r { background: #DC2626; }
+    .calc-dot.y { background: #D97706; }
+    .calc-dot.g { background: #16A34A; }
+    .calc-title {
+      margin-left: 0.5rem;
+      font-size: 0.75rem; color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .calc-form { padding: 2rem; }
+    .calc-step {
+      display: none;
+    }
+    .calc-step.active { display: block; }
+    .calc-q {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem; color: var(--muted);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .calc-q span { color: var(--red); }
+    .calc-options {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.75rem; margin-bottom: 1.5rem;
+    }
+    .calc-opt {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+    .calc-opt:hover { border-color: var(--muted2); color: var(--text); }
+    .calc-opt.selected { border-color: var(--red); background: rgba(220,38,38,0.08); color: var(--text); }
+    .calc-progress {
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+    .calc-progress-bar {
+      height: 100%;
+      background: var(--red);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+    .calc-next {
+      display: none;
+      background: var(--red); color: #fff;
+      border: none; cursor: pointer;
+      padding: 0.75rem 2rem;
+      border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem; font-weight: 600;
+      transition: background 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .calc-next:hover { background: var(--red2); }
+    .calc-result { display: none; }
+    .calc-result-price {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .crp-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .crp-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--red);
+      line-height: 1;
+    }
+    .crp-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .calc-phone-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .calc-phone-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .calc-phone-input {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .calc-phone-input:focus { border-color: var(--red); }
+    .calc-phone-input::placeholder { color: var(--muted2); }
+    .calc-submit {
+      width: 100%;
+      background: var(--red); color: #fff;
+      border: none; cursor: pointer;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.5px;
+    }
+    .calc-submit:hover { background: var(--red2); transform: translateY(-1px); }
+    .calc-success { display: none; text-align: center; padding: 2rem 0; }
+    .calc-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .calc-success h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; margin-bottom: 0.5rem;
+    }
+    .calc-success p { font-family: 'IBM Plex Sans', sans-serif; color: var(--muted); font-size: 0.9rem; }
+
+    /* ========== BLOCK 5: ABOUT ========== */
+    .about-section { background: var(--bg); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-terminal {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .term-header {
+      background: #1E1E24;
+      padding: 0.8rem 1.2rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .term-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .term-dot:nth-child(1) { background: #DC2626; }
+    .term-dot:nth-child(2) { background: #D97706; }
+    .term-dot:nth-child(3) { background: #16A34A; }
+    .term-title { margin-left: 0.5rem; font-size: 0.72rem; color: var(--muted2); }
+    .term-body { padding: 1.5rem; font-size: 0.82rem; line-height: 1.8; }
+    .term-line { display: block; }
+    .term-prompt { color: var(--red); }
+    .term-cmd { color: var(--amber2); }
+    .term-out { color: var(--muted); }
+    .term-out.ok { color: var(--green2); }
+    .term-out.num { color: var(--text); font-weight: 600; }
+    .term-blank { display: block; height: 0.5rem; }
+    .about-text { }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-text p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--muted); font-size: 1rem; line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p strong { color: var(--text); }
+    .about-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
+    }
+    .about-tag {
+      font-size: 0.72rem; letter-spacing: 1px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.3rem 0.7rem; border-radius: 3px;
+    }
+    .about-tag.hot { border-color: rgba(220,38,38,0.3); color: var(--red2); background: rgba(220,38,38,0.05); }
+
+    /* ========== BLOCK 6: FAQ ========== */
+    .faq-section { background: var(--bg2); }
+    .faq-grid { max-width: 800px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-q {
+      width: 100%;
+      background: none; border: none;
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.95rem; font-weight: 600;
+      text-align: left;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--red2); }
+    .faq-icon {
+      font-size: 1.2rem; color: var(--red);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.5rem; }
+    .faq-a p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--muted); font-size: 0.95rem; line-height: 1.7;
+    }
+    .faq-a strong { color: var(--text); }
+
+    /* ========== BLOCK 7: FOOTER CTA ========== */
+    .footer-cta {
+      background: var(--bg);
+      padding: 80px 6%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-cta::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+    }
+    .footer-cta-inner { position: relative; max-width: 600px; margin: 0 auto; }
+    .footer-cta h2 { margin-bottom: 1rem; }
+    .footer-cta p {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--muted); font-size: 1rem; line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2rem 6%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem; letter-spacing: 2px;
+      color: var(--text);
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-info {
+      font-size: 0.72rem; color: var(--muted2);
+      line-height: 1.8;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-stats { display: none; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 4%; }
+      section { padding: 60px 4%; }
+      .hero { padding: 90px 4% 60px; }
+      h1 { font-size: 3rem; }
+      .calc-options { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .nav-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://d-s.pro" class="nav-logo">Digital<span>Service</span></a>
+  <a href="tel:88002346725" class="nav-phone">8 800 234-67-25</a>
+  <a href="#calc" class="nav-cta-sm">Рассчитать стоимость</a>
+</nav>
+
+<!-- ===== БЛОК 1: HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="scan-line"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">СКАНИРОВАНИЕ АКТИВНО · 152-ФЗ</div>
+
+    <h1>
+      ЭКСПРЕСС<br>
+      <span class="accent">АУДИТ САЙТА</span><br>
+      <span class="dim">НА 152-ФЗ</span>
+    </h1>
+
+    <p class="hero-sub">
+      Боты Роскомнадзора автоматически штрафуют за отсутствие галочек согласия и кривые политики.
+      Проведём экспресс-сканирование вашего сайта и дадим <strong>чёткий план исправления</strong> —
+      от 3 000 рублей. <strong>Результат за 24 часа.</strong>
+    </p>
+
+    <div class="hero-cta-group">
+      <div class="hero-btns-row">
+        <button class="btn-main" onclick="openAuditModal()">Заказать аудит за 3 000 ₽ →</button>
+        <a href="#calc" class="btn-secondary-outline">Рассчитать доработку сайта</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-item">Проверка без доступа к хостингу</span>
+        <span class="trust-item">Фиксированная цена — никаких доп. расходов</span>
+        <span class="trust-item">Результат за 1 рабочий день</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-num">90%</div>
+      <div class="stat-label">сайтов нарушают<br>152-ФЗ прямо сейчас</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">500М</div>
+      <div class="stat-label">максимальный<br>штраф в рублях</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">24Ч</div>
+      <div class="stat-label">срок получения<br>отчёта</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 2: БОЛЬ ===== -->
+<section class="pain-section">
+  <div class="section-tag">// ДИАГНОСТИКА УГРОЗ</div>
+  <div class="pain-header">
+    <h2>ЮРИСТЫ ПИШУТ БУМАГИ.<br>РКН ШТРАФУЕТ ЗА КОД.</h2>
+    <div class="divider"></div>
+    <p>В 90% случаев на сайтах бизнеса нет даже базовой защиты. Три типичные ошибки, за которые уже выписывают штрафы:</p>
+  </div>
+
+  <div class="pain-items">
+    <div class="pain-card">
+      <div class="pain-num">01</div>
+      <div class="pain-fine">ШТРАФ ДО 100 000 ₽</div>
+      <h3>Метрика и ВК без cookie-баннера</h3>
+      <p>Сбор данных о поведении пользователей без уведомления и согласия — прямое нарушение ст. 13.11 КоАП.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">02</div>
+      <div class="pain-fine">ШТРАФ ДО 150 000 ₽</div>
+      <h3>Нет галочки согласия под формами</h3>
+      <p>«Заказать звонок», «Записаться» — каждая форма без чекбокса согласия на обработку ПД — нарушение ст. 9 152-ФЗ.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-num">03</div>
+      <div class="pain-fine">ДОКУМЕНТ НЕДЕЙСТВИТЕЛЕН</div>
+      <h3>Фейковая политика конфиденциальности</h3>
+      <p>Нет ИНН/ОГРН, старая дата, чужой шаблон — такой документ не имеет юридической силы и не защитит при проверке.</p>
+    </div>
+  </div>
+
+  <div class="pain-warning">
+    <div class="warn-icon">⚠️</div>
+    <p>
+      <strong>РКН больше не ходит по жалобам конкурентов.</strong> За вами следят парсеры-роботы.
+      Если алгоритм найдёт ошибку — штраф придёт автоматически.
+      Мы защищаем не бумажками, а <strong>технически устраняем причины штрафов</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ===== БЛОК 3: ОФФЕРЫ ===== -->
+<section class="offers-section" id="services">
+  <div class="section-tag">// РЕШЕНИЯ</div>
+  <h2>КАК МЫ РЕШАЕМ<br>ПРОБЛЕМУ</h2>
+  <div class="divider"></div>
+
+  <div class="offers-grid">
+
+    <!-- Оффер 1 -->
+    <div class="offer-card">
+      <div class="offer-header">
+        <div class="offer-tag-row">
+          <span class="offer-tag-pill lm">РЕЗУЛЬТАТ ЗА 24 ЧАСА</span>
+        </div>
+        <div class="offer-price">3 000 <span>₽</span></div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-name">Экспресс-Аудит</div>
+        <div class="offer-timing">1 рабочий день</div>
+        <ul class="offer-list">
+          <li>Сканируем сайт на <strong>видимые нарушения</strong>: формы, куки, тексты политик, открытые данные</li>
+          <li><strong>PDF-отчёт</strong> со скриншотами конкретных ошибок</li>
+          <li><strong>Пошаговый план</strong> — что нажать и что поменять</li>
+          <li>Без доступа к хостингу и CMS</li>
+          <li>Фиксированная цена — <strong>никаких скрытых платежей</strong></li>
+        </ul>
+        <button onclick="openAuditModal()" class="offer-cta outlined">Заказать аудит →</button>
+      </div>
+    </div>
+
+    <!-- Оффер 2 -->
+    <div class="offer-card featured">
+      <div class="offer-header">
+        <div class="offer-tag-row">
+          <span class="offer-tag-pill main">ПОД КЛЮЧ · 3–5 ДНЕЙ</span>
+        </div>
+        <div class="offer-price">от 10 000 <span>₽</span></div>
+      </div>
+      <div class="offer-body">
+        <div class="offer-name">Аудит под ключ</div>
+        <div class="offer-timing">3–5 рабочих дней</div>
+        <ul class="offer-list">
+          <li>Настройка <strong>правильного Cookie-баннера</strong> с сохранением согласий</li>
+          <li><strong>Корректные формы</strong> с чекбоксами и базой хранения согласий</li>
+          <li>Написание <strong>реальной Политики конфиденциальности</strong> под вашу сферу с вашими реквизитами</li>
+          <li>Уведомление оператора в <strong>РКН</strong></li>
+          <li>Опционально: <strong>AI-бот вместо форм</strong> — 100% защита + рост конверсии</li>
+        </ul>
+        <button onclick="openKeyModal()" class="offer-cta solid">Получить расчёт стоимости →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== БЛОК 4: КАЛЬКУЛЯТОР ===== -->
+<section class="calc-section" id="calc">
+  <div class="section-tag">// КАЛЬКУЛЯТОР</div>
+  <h2>УЗНАЙТЕ СТОИМОСТЬ<br>ЗА 30 СЕКУНД</h2>
+  <div class="divider"></div>
+
+  <div class="calc-container">
+    <div class="calc-box">
+      <div class="calc-top">
+        <div class="calc-dot r"></div>
+        <div class="calc-dot y"></div>
+        <div class="calc-dot g"></div>
+        <span class="calc-title">audit-calculator.exe — scanning your answers</span>
+      </div>
+
+      <div class="calc-form">
+        <div class="calc-progress">
+          <div class="calc-progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="calc-step active" id="step1">
+          <div class="calc-q">Шаг <span>01</span> / 03 — Тип сайта</div>
+          <div class="calc-options">
+            <button class="calc-opt" data-val="vizitka" onclick="selectOpt(this, 1)">Сайт-визитка</button>
+            <button class="calc-opt" data-val="corp" onclick="selectOpt(this, 1)">Корпоративный сайт</button>
+            <button class="calc-opt" data-val="shop" onclick="selectOpt(this, 1)">Интернет-магазин</button>
+            <button class="calc-opt" data-val="landing" onclick="selectOpt(this, 1)">Лендинг</button>
+          </div>
+          <button class="calc-next" id="next1" onclick="nextStep(2)">Далее →</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="calc-step" id="step2">
+          <div class="calc-q">Шаг <span>02</span> / 03 — Есть ли формы обратной связи?</div>
+          <div class="calc-options">
+            <button class="calc-opt" data-val="yes" onclick="selectOpt(this, 2)">Да, есть формы</button>
+            <button class="calc-opt" data-val="no" onclick="selectOpt(this, 2)">Нет форм</button>
+          </div>
+          <button class="calc-next" id="next2" onclick="nextStep(3)">Далее →</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="calc-step" id="step3">
+          <div class="calc-q">Шаг <span>03</span> / 03 — Подключена ли Яндекс.Метрика или ВК Реклама?</div>
+          <div class="calc-options">
+            <button class="calc-opt" data-val="yes" onclick="selectOpt(this, 3)">Да, подключена</button>
+            <button class="calc-opt" data-val="no" onclick="selectOpt(this, 3)">Нет / Не знаю</button>
+          </div>
+          <button class="calc-next" id="next3" onclick="showResult()">Рассчитать →</button>
+        </div>
+
+        <!-- Result -->
+        <div class="calc-result" id="calcResult">
+          <div class="calc-result-price">
+            <div class="crp-label">Ориентировочная стоимость</div>
+            <div class="crp-amount" id="resultAmount">15 000 ₽</div>
+            <div class="crp-note" id="resultNote">Итоговая цена зависит от CMS и объёма правок</div>
+          </div>
+          <div class="calc-phone-group">
+            <label class="calc-phone-label">Ваш телефон для связи</label>
+            <input type="tel" class="calc-phone-input" id="calcPhone" placeholder="+7 (___) ___-__-__" />
+          </div>
+          <button class="calc-submit" onclick="submitCalc()">Узнать точную сумму и получить план работ →</button>
+        </div>
+
+        <!-- Success -->
+        <div class="calc-success" id="calcSuccess">
+          <div class="calc-success-icon">✅</div>
+          <h3>ЗАЯВКА ПРИНЯТА</h3>
+          <p>Свяжемся в течение 1 рабочего часа.<br>Подготовим точный расчёт под ваш сайт.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 5: FAQ ===== -->
+<section class="faq-section" id="faq">
+  <div class="section-tag">// ЧАСТЫЕ ВОПРОСЫ</div>
+  <h2>ОТВЕЧАЕМ<br>ЧЕСТНО</h2>
+  <div class="divider"></div>
+
+  <div class="faq-grid">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        152-ФЗ вообще касается моего сайта?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Да, если на вашем сайте есть хотя бы одна форма (заявка, обратный звонок, запись), счётчик Яндекс.Метрики или ВКонтакте, или просто поле «введите email». <strong>Закон распространяется на всех</strong> — ИП, самозанятых, ООО, даже на сайт-визитку без интернет-магазина.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Что будет, если ничего не делать?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>РКН использует автоматические парсеры, которые сканируют сайты без жалоб. При обнаружении нарушений — сначала предписание об устранении, затем штраф. С 2023 года штрафы выросли: <strong>до 100 000 ₽</strong> за отсутствие согласия на cookie, <strong>до 500 млн ₽</strong> за утечку данных. Игнорировать становится дороже, чем исправить.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Как вы проводите аудит без доступа к сайту?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Большинство нарушений 152-ФЗ видны снаружи: отсутствие cookie-баннера, форма без чекбокса согласия, политика без реквизитов. Мы анализируем сайт как обычный посетитель + проверяем исходный код страниц на наличие трекеров. <strong>Доступ к хостингу или CMS не нужен</strong> для аудита.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Вы гарантируете, что нас не оштрафуют?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>По закону мы не можем давать юридические гарантии. Но мы устраняем <strong>технические причины</strong>, по которым РКН выписывает 95% штрафов. После доработки ваш сайт приведён в соответствие с актуальными требованиями — у автоматических парсеров РКН не будет повода для претензий.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Что входит в PDF-отчёт?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Отчёт содержит: скриншоты конкретных нарушений на вашем сайте, ссылки на статьи закона, которые нарушены, <strong>пошаговую инструкцию</strong> по каждому пункту — что именно изменить и где. Никакой воды: только факты и конкретные действия.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Нужно ли останавливать работу сайта?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p><strong>Нет.</strong> Аудит проводится полностью со стороны. Доработки — установка баннеров, смена текстов, обновление форм — делаются в фоновом режиме. Ваши клиенты ничего не заметят, сайт работает без перебоев.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Сколько времени занимает полная доработка?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Зависит от объёма: стандартный лендинг или сайт-визитка — <strong>1–2 рабочих дня</strong>. Корпоративный сайт с несколькими формами и интеграциями — 3–5 дней. Интернет-магазин — от 5 дней. Точные сроки называем после аудита, когда видим реальную картину.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Вы работаете с ИП и самозанятыми?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p><strong>Да.</strong> 152-ФЗ касается всех, кто собирает данные — ИП, самозанятых, ООО, НКО. Для малого бизнеса у нас самые бюджетные пакеты. Принимаем оплату как самозанятый — без лишних документов и НДС.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Чем вы отличаетесь от юридических консультантов?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">
+        <p>Юрист напишет документ. Мы <strong>технически внедрим</strong> всё необходимое прямо в код сайта. Cookie-баннер будет реально работать, форма — реально сохранять согласия, политика — содержать ваши реквизиты. Разница между красивой бумажкой и защитой, которая выдержит проверку.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== БЛОК 7: ФИНАЛЬНЫЙ CTA ===== -->
+<section class="footer-cta" id="contact">
+  <div class="footer-cta-inner">
+    <div class="section-tag">// ДЕЙСТВУЙТЕ СЕЙЧАС</div>
+    <h2>НЕ ЖДИТЕ ПИСЬМО<br>ОТ РОСКОМНАДЗОРА</h2>
+    <p>
+      Каждый день без соответствия 152-ФЗ — это риск автоматического штрафа.
+      Проверьте сайт прямо сейчас и устраните нарушения до того,
+      как это сделает парсер РКН.
+    </p>
+    <a href="#calc" class="btn-main">Перейти к экспресс-расчёту стоимости →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Digital<span>Service</span></div>
+  <div class="footer-info">
+    Игликов Рустам Рамазанович · Самозанятый · ИНН 860314795083<br>
+    d-s.pro@mail.ru
+  </div>
+  <div class="footer-links">
+    <a href="https://d-s.pro">Главная</a>
+    <a href="https://d-s.pro/privacy.html">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+<script>
+  // === CALC LOGIC ===
+  const answers = { step1: null, step2: null, step3: null };
+
+  function selectOpt(btn, step) {
+    const group = btn.closest('.calc-step').querySelectorAll('.calc-opt');
+    group.forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers['step' + step] = btn.dataset.val;
+    document.getElementById('next' + step).style.display = 'inline-block';
+  }
+
+  function nextStep(num) {
+    document.querySelectorAll('.calc-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + num).classList.add('active');
+    const progress = ((num - 1) / 3) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+  }
+
+  // === SEND HELPER (fix #1: токен скрыт на сервере, fix #2: обработка ошибок) ===
+  function sendToTelegram(text, btn, onSuccess, onError) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Отправляем...'; } // fix #10
+    fetch('send.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) { onSuccess(); }
+      else { onError('Ошибка сервера'); if (btn) { btn.disabled = false; btn.textContent = btn._origText; } }
+    })
+    .catch(() => { onError('Нет связи. Позвоните нам: 8 800 234-67-25'); if (btn) { btn.disabled = false; btn.textContent = btn._origText; } }); // fix #2
+  }
+
+  function showResult() {
+    // fix #3: проверка что все ответы выбраны
+    if (!answers.step1 || !answers.step2 || !answers.step3) return;
+
+    document.querySelectorAll('.calc-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('progressBar').style.width = '100%';
+
+    // fix #6: базовая цена от 14 000 (выше оффера 10 000, аудит 3 000 = экономия на диагностике)
+    let price = 14000;
+    let note = 'Базовая доработка для вашего типа сайта';
+
+    if (answers.step1 === 'shop') price += 8000;
+    else if (answers.step1 === 'corp') price += 5000;
+    else if (answers.step1 === 'landing') price += 2000;
+
+    if (answers.step2 === 'yes') { price += 4000; note = 'Включает настройку форм с сохранением согласий'; }
+    if (answers.step3 === 'yes') { price += 3000; note = 'Включает настройку Cookie-баннера для Метрики'; }
+
+    if (answers.step2 === 'yes' && answers.step3 === 'yes') {
+      note = 'Полный комплект: формы + Cookie-баннер + Политика';
+    }
+
+    const formatted = price.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('resultAmount').textContent = formatted;
+    document.getElementById('resultNote').textContent = note + ' · Точный расчёт после звонка';
+
+    document.getElementById('calcResult').style.display = 'block';
+  }
+
+  function submitCalc() {
+    const phone = document.getElementById('calcPhone').value.trim();
+    if (!phone) {
+      document.getElementById('calcPhone').style.borderColor = '#DC2626';
+      setTimeout(() => document.getElementById('calcPhone').style.borderColor = '', 2000);
+      return;
+    }
+    const btn = event.target;
+    btn._origText = btn.textContent;
+    const amount = document.getElementById('resultAmount').textContent;
+    const text = `🔍 Заявка с калькулятора аудита!\n\n📱 Телефон: ${phone}\n🖥 Тип сайта: ${answers.step1}\n📋 Формы: ${answers.step2}\n📊 Метрика: ${answers.step3}\n💰 Расчёт: ${amount}`;
+    sendToTelegram(text, btn,
+      () => { document.getElementById('calcResult').style.display = 'none'; document.getElementById('calcSuccess').style.display = 'block'; },
+      (err) => { document.getElementById('calcPhone').insertAdjacentHTML('afterend', `<div style="color:#EF4444;font-size:0.78rem;margin-top:0.3rem">${err}</div>`); }
+    );
+  }
+
+  // === FAQ ===
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // === SCROLL ANIMATION ===
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.pain-card, .offer-card, .faq-item, .about-terminal').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+<!-- MODAL: АУДИТ ПОД КЛЮЧ -->
+<div id="keyModal" style="display:none; position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:1rem;">
+  <div style="background:#141418; border:1px solid #2A2A32; border-radius:8px; width:100%; max-width:480px; overflow:hidden; position:relative;">
+    <div style="background:#18181C; border-bottom:1px solid #2A2A32; padding:1.2rem 1.8rem; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:0.68rem; color:#DC2626; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.3rem;">// ДОРАБОТКА САЙТА</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:1px;">АУДИТ ПОД КЛЮЧ — ОТ 10 000 ₽</div>
+      </div>
+      <button onclick="closeKeyModal()" style="background:none; border:none; color:#6B6875; font-size:1.5rem; cursor:pointer; line-height:1; padding:0.2rem 0.4rem; transition:color 0.2s;" onmouseover="this.style.color='#F0EDE8'" onmouseout="this.style.color='#6B6875'">×</button>
+    </div>
+    <div style="padding:1.8rem;" id="keyFormBody">
+      <div style="background:rgba(220,38,38,0.06); border:1px solid rgba(220,38,38,0.2); border-radius:4px; padding:0.9rem 1.2rem; margin-bottom:1.5rem; font-family:'IBM Plex Sans',sans-serif; font-size:0.85rem; color:#9CA3AF; line-height:1.6;">
+        Технически внедряем всё необходимое: cookie-баннер, формы согласия, политику конфиденциальности. <strong style="color:#F0EDE8;">Точную стоимость назовём после бесплатного расчёта.</strong>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">Ваше имя</label>
+          <input id="kf-name" type="text" placeholder="Иван Иванов"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">Телефон</label>
+          <input id="kf-phone" type="tel" placeholder="+7 (___) ___-__-__"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">URL вашего сайта</label>
+          <input id="kf-url" type="url" placeholder="https://example.ru"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+      </div>
+      <button onclick="submitKey()"
+        style="margin-top:1.5rem; width:100%; background:#DC2626; color:#fff; border:none; border-radius:4px; padding:1rem; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; font-weight:600; cursor:pointer; letter-spacing:0.5px; transition:background 0.2s;"
+        onmouseover="this.style.background='#EF4444'" onmouseout="this.style.background='#DC2626'">
+        Получить расчёт стоимости →
+      </button>
+      <div style="margin-top:1rem; text-align:center; font-size:0.72rem; color:#6B6875; line-height:1.6;">
+        Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html" target="_blank" style="color:#8B8894;">политикой конфиденциальности</a>
+      </div>
+    </div>
+    <div id="keyFormSuccess" style="display:none; padding:2.5rem 1.8rem; text-align:center;">
+      <div style="font-size:3rem; margin-bottom:1rem;">✅</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; margin-bottom:0.5rem;">ЗАЯВКА ПРИНЯТА</div>
+      <p style="font-family:'IBM Plex Sans',sans-serif; color:#8B8894; font-size:0.9rem; line-height:1.7;">Свяжемся в течение <strong style="color:#F0EDE8;">1 часа</strong> и рассчитаем точную стоимость под ваш сайт.</p>
+      <button onclick="closeKeyModal()" style="margin-top:1.5rem; background:transparent; border:1px solid #2A2A32; color:#8B8894; padding:0.6rem 1.5rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.8rem; cursor:pointer;">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ЗАКАЗ АУДИТА -->
+<div id="auditModal" style="display:none; position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:1rem;">
+  <div style="background:#141418; border:1px solid #2A2A32; border-radius:8px; width:100%; max-width:480px; overflow:hidden; position:relative;">
+
+    <!-- Header -->
+    <div style="background:#18181C; border-bottom:1px solid #2A2A32; padding:1.2rem 1.8rem; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:0.68rem; color:#DC2626; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.3rem;">// ЭКСПРЕСС-АУДИТ</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:1px;">ЭКСПРЕСС-АУДИТ — 3 000 ₽</div>
+      </div>
+      <button onclick="closeAuditModal()" style="background:none; border:none; color:#6B6875; font-size:1.5rem; cursor:pointer; line-height:1; padding:0.2rem 0.4rem; transition:color 0.2s;" onmouseover="this.style.color='#F0EDE8'" onmouseout="this.style.color='#6B6875'">×</button>
+    </div>
+
+    <!-- Body -->
+    <div style="padding:1.8rem;" id="auditFormBody">
+      <div style="background:rgba(220,38,38,0.06); border:1px solid rgba(220,38,38,0.2); border-radius:4px; padding:0.9rem 1.2rem; margin-bottom:1.5rem; font-family:'IBM Plex Sans',sans-serif; font-size:0.85rem; color:#9CA3AF; line-height:1.6;">
+        Проверка без доступа к хостингу. Результат — <strong style="color:#F0EDE8;">PDF-отчёт за 1 рабочий день.</strong> Оплата после подтверждения заявки.
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">Ваше имя</label>
+          <input id="af-name" type="text" placeholder="Иван Иванов"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">Телефон</label>
+          <input id="af-phone" type="tel" placeholder="+7 (___) ___-__-__"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">Email — куда прислать PDF-отчёт</label>
+          <input id="af-email" type="email" placeholder="ivan@example.ru"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; color:#6B6875; letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:0.4rem;">URL вашего сайта</label>
+          <input id="af-url" type="url" placeholder="https://example.ru"
+            style="width:100%; background:#0A0A0B; border:1px solid #2A2A32; color:#F0EDE8; padding:0.8rem 1rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; outline:none; transition:border-color 0.2s;"
+            onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#2A2A32'"/>
+        </div>
+      </div>
+
+      <button onclick="submitAudit()"
+        style="margin-top:1.5rem; width:100%; background:#DC2626; color:#fff; border:none; border-radius:4px; padding:1rem; font-family:'IBM Plex Mono',monospace; font-size:0.9rem; font-weight:600; cursor:pointer; letter-spacing:0.5px; transition:background 0.2s;"
+        onmouseover="this.style.background='#EF4444'" onmouseout="this.style.background='#DC2626'">
+        Отправить заявку — свяжемся для оплаты →
+      </button>
+
+      <div style="margin-top:1rem; text-align:center; font-size:0.72rem; color:#6B6875; line-height:1.6;">
+        Нажимая кнопку, вы соглашаетесь с
+        <a href="/privacy.html" target="_blank" style="color:#8B8894;">политикой конфиденциальности</a>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div id="auditFormSuccess" style="display:none; padding:2rem 1.8rem; text-align:center;">
+      <div style="font-size:3rem; margin-bottom:0.8rem;">✅</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; margin-bottom:0.5rem;">ЗАЯВКА ПРИНЯТА</div>
+      <p style="font-family:'IBM Plex Sans',sans-serif; color:#8B8894; font-size:0.9rem; line-height:1.7; margin-bottom:1.5rem;">
+        Свяжемся в течение <strong style="color:#F0EDE8;">1 часа</strong> и отправим ссылку на оплату.<br>
+        После оплаты — PDF-отчёт в течение 1 рабочего дня.
+      </p>
+      <!-- fix #5: апсейл -->
+      <div style="background:rgba(220,38,38,0.06); border:1px solid rgba(220,38,38,0.2); border-radius:6px; padding:1rem 1.2rem; margin-bottom:1.2rem; text-align:left;">
+        <div style="font-size:0.7rem; color:#DC2626; letter-spacing:1px; text-transform:uppercase; margin-bottom:0.4rem;">Пока ждёте — сэкономьте</div>
+        <p style="font-family:'IBM Plex Sans',sans-serif; color:#9CA3AF; font-size:0.82rem; line-height:1.5; margin-bottom:0.8rem;">Хотите чтобы мы не просто нашли нарушения, но и <strong style="color:#F0EDE8;">сами всё исправили</strong>? Стоимость аудита войдёт в счёт.</p>
+        <button onclick="closeAuditModal(); openKeyModal();" style="background:#DC2626; color:#fff; border:none; border-radius:4px; padding:0.5rem 1.2rem; font-family:'IBM Plex Mono',monospace; font-size:0.78rem; font-weight:600; cursor:pointer; width:100%;">Узнать стоимость под ключ →</button>
+      </div>
+      <button onclick="closeAuditModal()" style="background:transparent; border:1px solid #2A2A32; color:#8B8894; padding:0.5rem 1.5rem; border-radius:4px; font-family:'IBM Plex Mono',monospace; font-size:0.78rem; cursor:pointer;">Закрыть</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function openKeyModal() {
+    document.getElementById('keyModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeKeyModal() {
+    document.getElementById('keyModal').style.display = 'none';
+    document.body.style.overflow = '';
+    document.getElementById('keyFormBody').style.display = 'block';
+    document.getElementById('keyFormSuccess').style.display = 'none';
+  }
+  document.getElementById('keyModal').addEventListener('click', function(e) {
+    if (e.target === this) closeKeyModal();
+  });
+  function submitKey() {
+    const name = document.getElementById('kf-name').value.trim();
+    const phone = document.getElementById('kf-phone').value.trim();
+    const url = document.getElementById('kf-url').value.trim();
+    if (!name) { document.getElementById('kf-name').style.borderColor = '#DC2626'; return; }
+    if (!phone) { document.getElementById('kf-phone').style.borderColor = '#DC2626'; return; }
+    const btn = event.target; btn._origText = btn.textContent;
+    const text = `🔧 ЗАКАЗ: АУДИТ ПОД КЛЮЧ (от 10 000 ₽)\n\n👤 Имя: ${name}\n📱 Телефон: ${phone}\n🌐 Сайт: ${url || 'не указан'}`;
+    sendToTelegram(text, btn,
+      () => { document.getElementById('keyFormBody').style.display = 'none'; document.getElementById('keyFormSuccess').style.display = 'block'; },
+      (err) => { document.getElementById('kf-phone').insertAdjacentHTML('afterend', `<div style="color:#EF4444;font-size:0.78rem;margin-top:0.3rem">${err}</div>`); }
+    );
+  }
+
+  function openAuditModal() {
+    const m = document.getElementById('auditModal');
+    m.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAuditModal() {
+    document.getElementById('auditModal').style.display = 'none';
+    document.body.style.overflow = '';
+    document.getElementById('auditFormBody').style.display = 'block';
+    document.getElementById('auditFormSuccess').style.display = 'none';
+  }
+  document.getElementById('auditModal').addEventListener('click', function(e) {
+    if (e.target === this) closeAuditModal();
+  });
+  function submitAudit() {
+    const name = document.getElementById('af-name').value.trim();
+    const phone = document.getElementById('af-phone').value.trim();
+    const url = document.getElementById('af-url').value.trim();
+    const email = document.getElementById('af-email').value.trim();
+    if (!name) { document.getElementById('af-name').style.borderColor = '#DC2626'; return; }
+    if (!phone) { document.getElementById('af-phone').style.borderColor = '#DC2626'; return; }
+    const btn = event.target; btn._origText = btn.textContent;
+    const text = `🔍 ЗАКАЗ АУДИТА 3 000 ₽\n\n👤 Имя: ${name}\n📱 Телефон: ${phone}\n📧 Email: ${email || 'не указан'}\n🌐 Сайт: ${url || 'не указан'}\n\n💳 Отправь ссылку на оплату Т-Кассы!`;
+    sendToTelegram(text, btn,
+      () => { document.getElementById('auditFormBody').style.display = 'none'; document.getElementById('auditFormSuccess').style.display = 'block'; },
+      (err) => { document.getElementById('af-phone').insertAdjacentHTML('afterend', `<div style="color:#EF4444;font-size:0.78rem;margin-top:0.3rem">${err}</div>`); }
+    );
+  }
+</script>
+</body>
+</html>
