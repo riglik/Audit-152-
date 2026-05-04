@@ -33,7 +33,7 @@
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
     body {
       font-family: 'IBM Plex Sans', sans-serif;
@@ -116,10 +116,38 @@
     }
     .nav-tg:hover { color: #2AABEE; }
 
+    /* ANCHOR MENU */
+    .anchor-menu {
+      position: fixed; top: 56px; left: 0; right: 0; z-index: 99;
+      background: #fff;
+      border-bottom: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.25rem;
+      padding: 0 6%;
+      height: 42px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .anchor-menu::-webkit-scrollbar { display: none; }
+    .anchor-menu a {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .anchor-menu a:hover, .anchor-menu a.active {
+      background: var(--bg2);
+      color: var(--blue);
+    }
+
     /* ========== HERO ========== */
     .hero {
       min-height: 100vh;
-      padding: 100px 6% 80px;
+      padding: 142px 6% 80px;
       display: flex; align-items: center;
       position: relative;
       overflow: hidden;
@@ -695,17 +723,30 @@
     <span class="nav-logo-sup">Служба защиты данных</span>
     <span class="nav-logo-main">Digital<span>Service</span></span>
   </a>
-  <a href="tel:88002346725" class="nav-phone">8 800 234-67-25</a>
   <div class="nav-right">
+    <a href="tel:88002346725" class="nav-phone">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right:0.35rem;flex-shrink:0">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      8 800 234-67-25
+    </a>
     <a href="https://t.me/molot88888" target="_blank" class="nav-tg" title="Написать в Telegram">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M22 2L11 13" stroke="#4A6580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#4A6580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
-    <a href="#calc" class="nav-cta-sm">Рассчитать стоимость</a>
+    <button class="nav-cta-sm" onclick="document.getElementById('auditModal').style.display='flex'">Написать нам</button>
   </div>
 </nav>
+
+<!-- ANCHOR MENU -->
+<div class="anchor-menu">
+  <a href="#top">Главная</a>
+  <a href="#services">Тарифы</a>
+  <a href="#calc">Калькулятор</a>
+  <a href="#faq">FAQ</a>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="top">
