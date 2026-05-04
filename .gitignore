@@ -31,7 +31,6 @@ slides_tmp/
 
 # Content folders (не в git)
 raw/
-wiki/
 schema/
 templates/
 Rustam/
