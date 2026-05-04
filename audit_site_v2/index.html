@@ -98,6 +98,23 @@
       transition: background 0.2s;
     }
     .nav-cta-sm:hover { background: var(--blue2); }
+    .nav-right {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .nav-tg {
+      display: flex; align-items: center;
+      color: #2AABEE;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+    .nav-tg:hover { opacity: 0.75; }
+    .nav-tg {
+      color: var(--muted);
+      display: flex; align-items: center;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+    .nav-tg:hover { color: #2AABEE; }
 
     /* ========== HERO ========== */
     .hero {
@@ -220,6 +237,42 @@
       color: var(--blue);
     }
     .stat-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.5px; margin-top: 0.3rem; font-family: 'IBM Plex Mono', monospace; }
+
+    /* ========== COMPLIANCE STRIP ========== */
+    .compliance-strip {
+      background: var(--green3);
+      border-top: 1px solid #A7F3D0;
+      border-bottom: 1px solid #A7F3D0;
+      padding: 0.75rem 6%;
+    }
+    .compliance-inner {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem;
+    }
+    .compliance-badge {
+      background: var(--green);
+      color: #fff;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 1px;
+      padding: 0.2rem 0.7rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .compliance-text {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.82rem;
+      color: #065F46;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .compliance-items {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem;
+    }
+    .compliance-items span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: #047857;
+    }
 
     /* ========== SECTION BASE ========== */
     section { padding: 80px 6%; }
@@ -643,7 +696,15 @@
     <span class="nav-logo-main">Digital<span>Service</span></span>
   </a>
   <a href="tel:88002346725" class="nav-phone">8 800 234-67-25</a>
-  <a href="#calc" class="nav-cta-sm">Рассчитать стоимость</a>
+  <div class="nav-right">
+    <a href="https://t.me/molot88888" target="_blank" class="nav-tg" title="Написать в Telegram">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 2L11 13" stroke="#4A6580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="#4A6580" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <a href="#calc" class="nav-cta-sm">Рассчитать стоимость</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -688,6 +749,20 @@
     </div>
   </div>
 </section>
+
+<!-- ПОЛОСКА СООТВЕТСТВИЯ -->
+<div class="compliance-strip">
+  <div class="compliance-inner">
+    <span class="compliance-badge">✓ 152-ФЗ</span>
+    <span class="compliance-text">Этот сайт соответствует требованиям закона:</span>
+    <div class="compliance-items">
+      <span>✓ Cookie-баннер</span>
+      <span>✓ Формы с согласием</span>
+      <span>✓ Политика конфиденциальности</span>
+      <span>✓ Уведомление в РКН</span>
+    </div>
+  </div>
+</div>
 
 <!-- БОЛЬ -->
 <section class="pain-section">
@@ -1061,8 +1136,11 @@
           <input id="kf-url" type="url" placeholder="https://example.ru" style="width:100%;background:#F7F9FC;border:1.5px solid #DDE3EE;color:#0F172A;padding:0.8rem 1rem;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#1D4ED8'" onblur="this.style.borderColor='#DDE3EE'"/>
         </div>
       </div>
-      <button onclick="submitKey()" style="margin-top:1.5rem;width:100%;background:#1D4ED8;color:#fff;border:none;border-radius:8px;padding:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#2563EB'" onmouseout="this.style.background='#1D4ED8'">Получить расчёт стоимости →</button>
-      <div style="margin-top:1rem;text-align:center;font-size:0.72rem;color:#94A3B8;">Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html" target="_blank" style="color:#64748B;">политикой конфиденциальности</a></div>
+      <label style="display:flex;align-items:flex-start;gap:0.6rem;margin-top:1.2rem;cursor:pointer;">
+        <input type="checkbox" id="kf-agree" style="margin-top:3px;accent-color:#1D4ED8;width:15px;height:15px;flex-shrink:0;"/>
+        <span style="font-size:0.75rem;color:#64748B;line-height:1.5;">Я согласен(а) на обработку персональных данных в соответствии с <a href="https://d-s.pro/privacy.html" target="_blank" style="color:#1D4ED8;">политикой конфиденциальности</a></span>
+      </label>
+      <button onclick="submitKey()" style="margin-top:1rem;width:100%;background:#1D4ED8;color:#fff;border:none;border-radius:8px;padding:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#2563EB'" onmouseout="this.style.background='#1D4ED8'">Получить расчёт стоимости →</button>
     </div>
     <div id="keyFormSuccess" style="display:none;padding:2.5rem 1.8rem;text-align:center;">
       <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
@@ -1105,8 +1183,11 @@
           <input id="af-url" type="url" placeholder="https://example.ru" style="width:100%;background:#F7F9FC;border:1.5px solid #DDE3EE;color:#0F172A;padding:0.8rem 1rem;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#1D4ED8'" onblur="this.style.borderColor='#DDE3EE'"/>
         </div>
       </div>
-      <button onclick="submitAudit()" style="margin-top:1.5rem;width:100%;background:#059669;color:#fff;border:none;border-radius:8px;padding:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#047857'" onmouseout="this.style.background='#059669'">Отправить заявку →</button>
-      <div style="margin-top:1rem;text-align:center;font-size:0.72rem;color:#94A3B8;">Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html" target="_blank" style="color:#64748B;">политикой конфиденциальности</a></div>
+      <label style="display:flex;align-items:flex-start;gap:0.6rem;margin-top:1.2rem;cursor:pointer;">
+        <input type="checkbox" id="af-agree" style="margin-top:3px;accent-color:#059669;width:15px;height:15px;flex-shrink:0;"/>
+        <span style="font-size:0.75rem;color:#64748B;line-height:1.5;">Я согласен(а) на обработку персональных данных в соответствии с <a href="https://d-s.pro/privacy.html" target="_blank" style="color:#1D4ED8;">политикой конфиденциальности</a></span>
+      </label>
+      <button onclick="submitAudit()" style="margin-top:1rem;width:100%;background:#059669;color:#fff;border:none;border-radius:8px;padding:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#047857'" onmouseout="this.style.background='#059669'">Отправить заявку →</button>
     </div>
     <div id="auditFormSuccess" style="display:none;padding:2rem 1.8rem;text-align:center;">
       <div style="font-size:3rem;margin-bottom:0.8rem;">✅</div>
@@ -1133,6 +1214,7 @@
     const url = document.getElementById('kf-url').value.trim();
     if (!name) { document.getElementById('kf-name').style.borderColor = '#EF4444'; return; }
     if (!phone) { document.getElementById('kf-phone').style.borderColor = '#EF4444'; return; }
+    if (!document.getElementById('kf-agree').checked) { document.getElementById('kf-agree').style.outline = '2px solid #EF4444'; setTimeout(() => document.getElementById('kf-agree').style.outline = '', 2000); return; }
     const btn = event.target; btn._origText = btn.textContent;
     sendToTelegram(`🔧 ЗАКАЗ: АУДИТ ПОД КЛЮЧ\n\n👤 ${name}\n📱 ${phone}\n🌐 ${url || 'не указан'}`, btn,
       () => { document.getElementById('keyFormBody').style.display = 'none'; document.getElementById('keyFormSuccess').style.display = 'block'; },
@@ -1151,11 +1233,43 @@
     const url = document.getElementById('af-url').value.trim();
     if (!name) { document.getElementById('af-name').style.borderColor = '#EF4444'; return; }
     if (!phone) { document.getElementById('af-phone').style.borderColor = '#EF4444'; return; }
+    if (!document.getElementById('af-agree').checked) { document.getElementById('af-agree').style.outline = '2px solid #EF4444'; setTimeout(() => document.getElementById('af-agree').style.outline = '', 2000); return; }
     const btn = event.target; btn._origText = btn.textContent;
     sendToTelegram(`🔍 ЗАКАЗ АУДИТА 3 000 ₽\n\n👤 ${name}\n📱 ${phone}\n📧 ${email || 'не указан'}\n🌐 ${url || 'не указан'}\n\n💳 Отправь ссылку на оплату Т-Кассы!`, btn,
       () => { document.getElementById('auditFormBody').style.display = 'none'; document.getElementById('auditFormSuccess').style.display = 'block'; },
       (err) => { document.getElementById('af-phone').insertAdjacentHTML('afterend', `<div style="color:#EF4444;font-size:0.78rem;margin-top:0.3rem">${err}</div>`); }
     );
+  }
+</script>
+<!-- COOKIE BANNER -->
+<div id="cookieBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#fff;border-top:1.5px solid #DDE3EE;box-shadow:0 -4px 24px rgba(0,0,0,0.08);padding:1.2rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+  <div style="display:flex;align-items:flex-start;gap:0.75rem;max-width:700px;">
+    <span style="font-size:1.4rem;flex-shrink:0;">🍪</span>
+    <p style="font-size:0.82rem;color:#475569;line-height:1.6;margin:0;">
+      Мы используем файлы cookie и Яндекс.Метрику для анализа трафика и улучшения сайта.
+      Нажимая «Принять», вы соглашаетесь на обработку данных в соответствии с
+      <a href="https://d-s.pro/privacy.html" target="_blank" style="color:#1D4ED8;">политикой конфиденциальности</a>.
+    </p>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-shrink:0;">
+    <button onclick="rejectCookies()" style="background:transparent;border:1.5px solid #DDE3EE;color:#64748B;padding:0.6rem 1.2rem;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='#94A3B8'" onmouseout="this.style.borderColor='#DDE3EE'">Отклонить</button>
+    <button onclick="acceptCookies()" style="background:#1D4ED8;color:#fff;border:none;padding:0.6rem 1.4rem;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#2563EB'" onmouseout="this.style.background='#1D4ED8'">Принять</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (!localStorage.getItem('cookie_consent')) {
+      document.getElementById('cookieBanner').style.display = 'flex';
+    }
+  })();
+  function acceptCookies() {
+    localStorage.setItem('cookie_consent', 'accepted');
+    document.getElementById('cookieBanner').style.display = 'none';
+  }
+  function rejectCookies() {
+    localStorage.setItem('cookie_consent', 'rejected');
+    document.getElementById('cookieBanner').style.display = 'none';
   }
 </script>
 </body>
