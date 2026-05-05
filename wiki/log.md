@@ -9,6 +9,12 @@ Append-only chronological record of ingests, queries, and maintenance operations
 - [lint] issues found/fixed
 -->
 
+## 2026-05-05
+- [update] audit_site — SEO-оптимизация: title (58 символов), description с телефоном, keywords (9 слов), canonical, robots, OG, Twitter Card, Schema.org LocalBusiness + FAQPage, geo meta, favicon
+- [update] audit_site — sitemap.xml обновлён: добавлена страница /audit/ с priority 0.9
+- [update] d-s.pro — Яндекс.Вебмастер подключён: подтверждение через HTML-файл, sitemap.xml зарегистрирован
+- [update] wiki — bot-vershina.md удалён (проект завершён), index.md обновлён, digital-service-site.md очищен от токенов
+
 ## 2026-05-02
 - [ingest] 152-fz-checklist — создан чек-лист услуг по 152-ФЗ на основе data-sec.ru + опыта d-s.pro
 - [update] d-s.pro — закрыты нарушения 152-ФЗ: политика, чекбокс, реквизиты, локализация, cookie
